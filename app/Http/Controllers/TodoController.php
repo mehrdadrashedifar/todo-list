@@ -106,14 +106,4 @@ class TodoController extends Controller
         return redirect()->route('todos.index')
             ->with('success', 'Todo deleted successfully.');
     }
-
-    /**
-     * Authorize that the todo belongs to the authenticated user.
-     */
-    private function authorizeTodo(Todo $todo): void
-    {
-        if ($todo->user_id !== auth()->id()) {
-            abort(404);
-        }
-    }
 }

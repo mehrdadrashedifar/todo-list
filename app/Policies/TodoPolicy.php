@@ -9,14 +9,15 @@ use Illuminate\Auth\Access\Response;
 
 class TodoPolicy
 {
-    public function before(Users $user , string $ability): ?bool
+    public function before(Users $user, string $ability): ?bool
     {
         return $user->role === UserRole::Admin ? true : null;
     }
+
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(Users $users): bool
+    public function viewAny(Users $user): bool
     {
         return $user->isActive();
     }
@@ -24,7 +25,7 @@ class TodoPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(Users $users, Todo $todo): bool
+    public function view(Users $user, Todo $todo): bool
     {
         return $user->id === $todo->user_id;
     }
@@ -32,7 +33,7 @@ class TodoPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(Users $users): bool
+    public function create(Users $user): bool
     {
         return $user->isActive();
     }
@@ -40,7 +41,7 @@ class TodoPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(Users $users, Todo $todo): bool
+    public function update(Users $user, Todo $todo): bool
     {
         return $user->id === $todo->user_id;
     }
@@ -48,7 +49,7 @@ class TodoPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(Users $users, Todo $todo): bool
+    public function delete(Users $user, Todo $todo): bool
     {
         return $user->id === $todo->user_id;
     }
@@ -56,7 +57,7 @@ class TodoPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(Users $users, Todo $todo): bool
+    public function restore(Users $user, Todo $todo): bool
     {
         return $user->id === $todo->user_id;
     }
@@ -64,7 +65,7 @@ class TodoPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(Users $users, Todo $todo): bool
+    public function forceDelete(Users $user, Todo $todo): bool
     {
         return false;
     }
