@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateTodoRequest;
 use App\Models\Todo;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,6 +18,7 @@ class TodoController extends Controller
      */
     public function index(Request $request): Response
     {
+        Gate::authorize('viewAny', Todo::class);
         $query = auth()->user()->todos();
 
         if ($request->filled('search')) {
@@ -42,6 +44,7 @@ class TodoController extends Controller
      */
     public function create(): Response
     {
+        Gate::authorize('create', Todo::class);
         return Inertia::render('Todos/Create');
     }
 
@@ -61,7 +64,7 @@ class TodoController extends Controller
      */
     public function show(Todo $todo): Response
     {
-        $this->authorizeTodo($todo);
+        Gate::authorize('view', $todo);
 
         return Inertia::render('Todos/Show', [
             'todo' => $todo,
@@ -73,7 +76,7 @@ class TodoController extends Controller
      */
     public function edit(Todo $todo): Response
     {
-        $this->authorizeTodo($todo);
+        Gate::authorize('update', $todo);
 
         return Inertia::render('Todos/Edit', [
             'todo' => $todo,
@@ -85,7 +88,7 @@ class TodoController extends Controller
      */
     public function update(UpdateTodoRequest $request, Todo $todo): RedirectResponse
     {
-        $this->authorizeTodo($todo);
+
         $todo->update($request->validated());
 
         return redirect()->route('todos.index')
@@ -97,7 +100,7 @@ class TodoController extends Controller
      */
     public function destroy(Todo $todo): RedirectResponse
     {
-        $this->authorizeTodo($todo);
+        Gate::authorize('delete', $todo);
         $todo->delete();
 
         return redirect()->route('todos.index')

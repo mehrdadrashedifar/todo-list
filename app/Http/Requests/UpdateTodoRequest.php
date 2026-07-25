@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Enums\TodoPriority;
 use App\Enums\TodoStatus;
+use App\Models\Todo;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -15,7 +16,9 @@ class UpdateTodoRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        $todo = $this->route('todo');
+        return $todo instanceof Todo
+            && ($this->user()?->can('update', $todo) ?? false);
     }
 
     /**
