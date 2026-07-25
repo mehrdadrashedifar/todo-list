@@ -25,6 +25,15 @@ export default function Register() {
         <GuestLayout>
             <Head title="Register" />
 
+            <div className="mb-6 text-center">
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Create your account
+                </h2>
+                <p className="mt-1 text-sm text-gray-600">
+                    Start organizing your tasks today
+                </p>
+            </div>
+
             <form onSubmit={submit}>
                 <div>
                     <InputLabel htmlFor="name" value="Name" />
@@ -102,10 +111,10 @@ export default function Register() {
                     />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
+                <div className="mt-6 flex items-center justify-end">
                     <Link
                         href={route('login')}
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        className="text-sm text-primary-600 underline decoration-primary-200 underline-offset-2 transition hover:text-primary-800 hover:decoration-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                     >
                         Already registered?
                     </Link>

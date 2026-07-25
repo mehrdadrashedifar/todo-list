@@ -25,8 +25,17 @@ export default function Login({ status, canResetPassword }) {
         <GuestLayout>
             <Head title="Log in" />
 
+            <div className="mb-6 text-center">
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Welcome back!
+                </h2>
+                <p className="mt-1 text-sm text-gray-600">
+                    Sign in to manage your tasks
+                </p>
+            </div>
+
             {status && (
-                <div className="mb-4 text-sm font-medium text-green-600">
+                <div className="mb-4 rounded-lg bg-success-50 p-3 text-sm font-medium text-success-700">
                     {status}
                 </div>
             )}
@@ -80,11 +89,11 @@ export default function Login({ status, canResetPassword }) {
                     </label>
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
+                <div className="mt-6 flex items-center justify-end">
                     {canResetPassword && (
                         <Link
                             href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className="text-sm text-primary-600 underline decoration-primary-200 underline-offset-2 transition hover:text-primary-800 hover:decoration-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
                         >
                             Forgot your password?
                         </Link>
@@ -93,6 +102,16 @@ export default function Login({ status, canResetPassword }) {
                     <PrimaryButton className="ms-4" disabled={processing}>
                         Log in
                     </PrimaryButton>
+                </div>
+
+                <div className="mt-6 text-center text-sm text-gray-600">
+                    Don't have an account?{' '}
+                    <Link
+                        href={route('register')}
+                        className="font-semibold text-primary-600 transition hover:text-primary-800"
+                    >
+                        Sign up
+                    </Link>
                 </div>
             </form>
         </GuestLayout>

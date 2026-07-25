@@ -9,12 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class todos extends Model
+class Todo extends Model
 {
-    /** @use HasFactory<\Database\Factories\TodosFactory> */
+    /** @use HasFactory<\Database\Factories\TodoFactory> */
     use HasFactory , SoftDeletes;
 
     protected $fillable = [
+        'user_id',
         'title',
         'description',
         'status',
@@ -28,7 +29,7 @@ class todos extends Model
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(Users::class);
+        return $this->belongsTo(Users::class, 'user_id');
     }
 
     protected function casts(): array

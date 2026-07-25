@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\Todos;
+use App\Models\Todo;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 class Users extends Authenticatable implements MustVerifyEmail
@@ -43,7 +43,7 @@ class Users extends Authenticatable implements MustVerifyEmail
 
     public function todos(): HasMany
     {
-        return $this->hasMany(Todos::class);
+        return $this->hasMany(Todo::class, 'user_id');
     }
     /**
      * Check if user is admin

@@ -3,7 +3,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, useForm } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 
 export default function ResetPassword({ token, email }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -24,6 +24,15 @@ export default function ResetPassword({ token, email }) {
     return (
         <GuestLayout>
             <Head title="Reset Password" />
+
+            <div className="mb-6 text-center">
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Reset your password
+                </h2>
+                <p className="mt-1 text-sm text-gray-600">
+                    Enter your new password below
+                </p>
+            </div>
 
             <form onSubmit={submit}>
                 <div>
@@ -83,10 +92,19 @@ export default function ResetPassword({ token, email }) {
                     />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
+                <div className="mt-6 flex items-center justify-end">
                     <PrimaryButton className="ms-4" disabled={processing}>
                         Reset Password
                     </PrimaryButton>
+                </div>
+
+                <div className="mt-6 text-center text-sm text-gray-600">
+                    <Link
+                        href={route('login')}
+                        className="font-semibold text-primary-600 transition hover:text-primary-800"
+                    >
+                        Back to login
+                    </Link>
                 </div>
             </form>
         </GuestLayout>

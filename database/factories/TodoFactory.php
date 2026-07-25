@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\todos;
+use App\Models\Todo;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<todos>
+ * @extends Factory<Todo>
  */
-class TodosFactory extends Factory
+class TodoFactory extends Factory
 {
     /**
      * Define the model's default state.
